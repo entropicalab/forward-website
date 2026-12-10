@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { localized, tr } from '../../i18n/utils';
+import { team } from '../../data/team';
 
 const locale = 'en' as const;
 const t = tr(locale);
@@ -74,6 +75,40 @@ const t = tr(locale);
   </section>
 
   <section class="block">
+    <div class="site-wrap">
+      <div class="block-eb">// the team</div>
+      <h2 class="block-h">Specialists, not <span class="accent">generalists.</span></h2>
+      <p class="block-sub">
+        Under Iván Barría’s direction, Forward brings together experts with institutional-grade
+        track records in every critical discipline of an energy project — from the substation to
+        the environmental permit.
+      </p>
+      <div class="team-grid">
+        {team[locale].map((m) => (
+          <article class="team-card">
+            <div class="team-head">
+              <span class="team-avatar" aria-hidden="true">{m.initials}</span>
+              <div class="team-id">
+                <h3>{m.name}</h3>
+                <span class="team-area">{m.area}</span>
+              </div>
+            </div>
+            <p class="team-bio">{m.bio}</p>
+            <ul class="team-creds">
+              {m.creds.map((c) => <li>{c}</li>)}
+            </ul>
+            {m.link && (
+              <a class="team-link" href={m.link.url} target="_blank" rel="noopener">
+                {m.link.label}<span class="team-link-arrow" aria-hidden="true">↗</span>
+              </a>
+            )}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt">
     <div class="site-wrap">
       <div class="block-eb">// why panama</div>
       <h2 class="block-h">We know the ground and the <span class="accent">regulation.</span></h2>
